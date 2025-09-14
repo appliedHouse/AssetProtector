@@ -1,0 +1,30 @@
+﻿@inherits LayoutComponentBase
+@using AssetProtectorDB
+
+@code {
+    protected override void OnInitialized()
+    {
+        string _FilePath = Path.Combine(FileSystem.AppDataDirectory, "Database");
+        string _FileName = "AssetProtector.db";
+
+        if (!Directory.Exists(_FilePath))
+        {
+            Directory.CreateDirectory(_FilePath);
+        }
+
+        CreateDatabase _Database = new CreateDatabase(_FilePath, _FileName, "V1");
+        _Database.GenerateDatabase();
+    }
+}
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>

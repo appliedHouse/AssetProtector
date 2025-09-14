@@ -1,0 +1,35 @@
+﻿@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager Nav
+
+<h3>Login</h3>
+
+<div>
+    <input @bind="username" placeholder="Username" />
+</div>
+<div>
+    <input type="password" @bind="password" placeholder="Password" />
+</div>
+<button @onclick="HandleLogin">Login</button>
+
+<p style="color:red">@message</p>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private string message = "";
+
+    private async Task HandleLogin()
+    {
+        var success = await AuthService.LoginAsync(username, password);
+
+        if (success)
+        {
+            Nav.NavigateTo("/home", forceLoad: true);
+        }
+        else
+        {
+            message = "Invalid username or password.";
+        }
+    }
+}

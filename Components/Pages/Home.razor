@@ -1,0 +1,25 @@
+﻿@* @page "/"
+
+<h1 class="MTSHeading">MODERN TECHNOLOGY SYSTEM</h1>
+
+<p>Asset Protection System</p>
+
+<p style="font-family:Exo"></p> *@
+
+
+@page "/home"
+@inject AuthService AuthService
+@inject NavigationManager Nav
+
+<h3>Home</h3>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        var token = await AuthService.GetTokenAsync();
+        if (string.IsNullOrEmpty(token))
+        {
+            Nav.NavigateTo("/login", forceLoad: true);
+        }
+    }
+}
