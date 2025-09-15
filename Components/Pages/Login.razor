@@ -2,22 +2,10 @@
 @inject AuthService AuthService
 @inject NavigationManager Nav
 
-<h3>Login</h3>
-
-<div>
-    <input @bind="username" placeholder="Username" />
-</div>
-<div>
-    <input type="password" @bind="password" placeholder="Password" />
-</div>
-<button @onclick="HandleLogin">Login</button>
-
-<p style="color:red">@message</p>
-
-@code {
-    private string username = "";
-    private string password = "";
-    private string message = "";
+@code{
+    public string username = "";
+    public string password = "";
+    public string message = "";
 
     private async Task HandleLogin()
     {
@@ -33,3 +21,17 @@
         }
     }
 }
+
+
+<h3>Login</h3>
+
+<div>
+    <input @bind="username" placeholder="Username" />
+</div>
+<div>
+    <input type="password" @bind="password" placeholder="Password" />
+</div>
+<button @onclick="HandleLogin">Login</button>
+
+<p style="color:red">@message</p>
+

@@ -1,25 +1,33 @@
-﻿@* @page "/"
-
-<h1 class="MTSHeading">MODERN TECHNOLOGY SYSTEM</h1>
-
-<p>Asset Protection System</p>
-
-<p style="font-family:Exo"></p> *@
-
-
+﻿@page "/"
 @page "/home"
+
 @inject AuthService AuthService
 @inject NavigationManager Nav
 
 <h3>Home</h3>
 
 @code {
+    private bool isLoading = true;
+    private string token = string.Empty;
+
     protected override async Task OnInitializedAsync()
     {
-        var token = await AuthService.GetTokenAsync();
-        if (string.IsNullOrEmpty(token))
-        {
-            Nav.NavigateTo("/login", forceLoad: true);
-        }
+        token = await AuthService.GetTokenAsync();
+        // if (string.IsNullOrEmpty(token))
+        // {
+        //     Nav.NavigateTo("/login", forceLoad: true);
+        // }
+        await Task.Delay(500); // Simulate loading
+        isLoading = false;
     }
 }
+
+
+<h1 class="MTSHeading">MODERN TECHNOLOGY SYSTEM</h1>
+
+<p>Asset Protection System</p>
+
+<p style="font-family:Exo"></p> 
+
+<p>token: <span>@token</span></p>
+

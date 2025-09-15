@@ -1,29 +1,47 @@
-﻿using SQLite;
-using System.IO;
-using System.Net.Http.Json;
+﻿using System.Data;
+using System.Data.SQLite;
+using System.Runtime.InteropServices;
+using AssetProtector.Shared;
 
 namespace AssetProtector.Services
 {
     public class DatabaseService
     {
-        private readonly string _dbPath;
-        private SQLiteAsyncConnection _connection;
+        private string DBPath;
+        private string DBFile;
+        private string DBVersion;
+        private SQLiteConnection MyConnection;
+        
 
         public DatabaseService()
         {
-            _dbPath = Path.Combine(FileSystem.AppDataDirectory, "myapp.db3");
+
+            DBPath = FileSystem.AppDataDirectory;
+            DBFile = "AssetProtector.db";
+            DBVersion = "1";
+            string FileName = $"{DBPath}/{DBFile}{DBVersion}";
+
+            if (!File.Exists(DBPath)) 
+            {
+                // Create Database here
+            
+            }
+
+
+
+            try
+            {
+                MyConnection = new SQLiteConnection($"Data Source = {DBPath}/{DBFile}{DBVersion}");
+
+                if (ConnectionState.Open != MyConnection.State)
+                {
+                    MyConnection.Open();
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
-
-        public async Task InitializeAsync()
-        {
-            if (_connection == null)
-                _connection = new SQLiteAsyncConnection(_dbPath);
-
-            // Create tables if not exist
-            await _connection.CreateTableAsync<User>();
-            await _connection.CreateTableAsync<Product>();
-        }
-
-        public SQLiteAsyncConnection GetConnection() => _connection;
     }
 }
